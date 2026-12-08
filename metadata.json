@@ -1,0 +1,6 @@
+{
+  "name": "Zayr Atelier — Custom E-Commerce Store & Admin Suite",
+  "description": "Custom-coded Pakistani contemporary apparel storefront and complete merchant admin console with PKR pricing, all-Pakistan shipping, inventory, and analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

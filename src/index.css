@@ -1,0 +1,234 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-urdu: "Noto Nastaliq Urdu", serif;
+}
+
+:root {
+  --bg: #0a0a0a;
+  --surface: #131313;
+  --surface-2: #1a1a1a;
+  --border: #262626;
+  --text: #f2efe9;
+  --muted: #8a8a8a;
+  --gold: #c9a45c;
+  --success: #3fb97a;
+  --danger: #e5534b;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--text);
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    letter-spacing: 0.01em;
+  }
+
+  h1, h2, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Sharp edges globally across the app; only logo & profile avatar opt into .keep-round */
+*:not(.keep-round) {
+  border-radius: 0 !important;
+}
+
+.keep-round {
+  border-radius: 9999px !important;
+}
+
+@keyframes heroSlowZoom {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.05);
+  }
+}
+
+.hero-slow-zoom {
+  animation: heroSlowZoom 8s ease-out forwards;
+  will-change: transform;
+}
+
+@media (min-width: 768px) {
+  .collection-desktop-tablet-img {
+    object-fit: cover !important;
+    object-position: center top !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-slow-zoom {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}
+
+/* Scoped permanent dark theme & thin scrollbars for Admin Console only */
+.admin-theme {
+  color-scheme: dark;
+  background-color: #0a0a0a;
+  color: #f2efe9;
+}
+
+.admin-theme,
+.admin-theme * {
+  scrollbar-width: thin;
+  scrollbar-color: #262626 #0a0a0a;
+}
+
+.admin-theme ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.admin-theme ::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+.admin-theme ::-webkit-scrollbar-thumb {
+  background: #262626;
+}
+
+.admin-theme ::-webkit-scrollbar-thumb:hover {
+  background: #c9a45c;
+}
+
+.admin-theme input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+.admin-theme select,
+.admin-theme textarea {
+  background-color: #1a1a1a;
+  border-color: #262626;
+  color: #f2efe9;
+}
+
+.admin-theme input::placeholder,
+.admin-theme textarea::placeholder {
+  color: #8a8a8a;
+}
+
+.admin-theme input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):focus,
+.admin-theme select:focus,
+.admin-theme textarea:focus {
+  border-color: #c9a45c;
+  outline: none;
+}
+
+.admin-theme button.bg-\[\#c9a45c\] {
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+
+.admin-theme button.bg-\[\#131313\].border-\[\#262626\] {
+  background-color: transparent;
+}
+
+.admin-theme button.bg-\[\#131313\].border-\[\#262626\]:hover {
+  background-color: #1a1a1a;
+}
+
+/* Scoped animations for Luxury Collection Showcase */
+@keyframes showcaseGentleSway {
+  0%, 100% {
+    transform: rotate(-2.2deg);
+  }
+  50% {
+    transform: rotate(2.2deg);
+  }
+}
+
+@keyframes showcaseBagBounce {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.14) translateY(-4px);
+  }
+  70% {
+    transform: scale(0.96) translateY(1px);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+  }
+}
+
+.collection-showcase-root .showcase-sway {
+  transform-origin: 50% 0%;
+  animation: showcaseGentleSway 5.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.collection-showcase-root .showcase-sway-paused {
+  animation-play-state: paused;
+}
+
+.collection-showcase-root .showcase-perspective {
+  perspective: 1400px;
+}
+
+.collection-showcase-root .showcase-flip-inner {
+  transform-style: preserve-3d;
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.collection-showcase-root .showcase-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.collection-showcase-root .showcase-face-back {
+  transform: rotateY(180deg);
+}
+
+.collection-showcase-root .showcase-bag-bounce {
+  animation: showcaseBagBounce 480ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collection-showcase-root .showcase-sway {
+    animation: none !important;
+  }
+  .collection-showcase-root .showcase-flip-inner {
+    transform: none !important;
+    transition: opacity 240ms ease !important;
+  }
+  .collection-showcase-root .showcase-face-back {
+    transform: none !important;
+  }
+  .collection-showcase-root .showcase-bag-bounce {
+    animation: none !important;
+  }
+}
