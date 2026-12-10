@@ -358,14 +358,21 @@ export function CollectionShowcase({
         </div>
       </div>
 
-      {/* Main Stage (shifts gently left on desktop when Details Panel opens) */}
+      {/* Faint soft floor-shadow gradient at the bottom */}
       <div
-        className="relative mx-auto max-w-[1440px] px-2 sm:px-6 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-36 bg-gradient-to-b from-transparent via-[#F3EFE7]/55 to-[#E9E2D4]/75"
+      />
+
+      {/* Main Stage (shifts gently left on desktop/tablet or softly up on mobile when Details Panel opens) */}
+      <div
+        className="relative z-10 mx-auto max-w-[1440px] px-2 sm:px-6 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
         style={{
-          transform:
-            detailsOpen && viewportTier !== 'mobile'
-              ? `translate3d(${viewportTier === 'desktop' ? -170 : -110}px, 0, 0)`
-              : 'translate3d(0, 0, 0)',
+          transform: detailsOpen
+            ? viewportTier === 'mobile'
+              ? 'translate3d(0, -18px, 0)'
+              : `translate3d(${viewportTier === 'desktop' ? -170 : -110}px, 0, 0)`
+            : 'translate3d(0, 0, 0)',
           willChange: 'transform',
         }}
       >
